@@ -130,6 +130,10 @@ warn_unreachable = true
 strict_optional = true
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+module = ["_pytest.*"]
+follow_imports = "skip"
+
 [tool.bandit]
 exclude_dirs = ["tests"]
 skips = ["B101", "B311", "B404", "B603", "B607"]
