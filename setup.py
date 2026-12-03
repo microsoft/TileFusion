@@ -134,7 +134,7 @@ class CMakeBuildExt(build_ext):
         if parallel_level is not None:
             self.parallel = int(parallel_level)
         else:
-            self.parallel = os.cpu_count()
+            self.parallel = os.cpu_count() or 1
 
         for ext in self.extensions:
             extdir = os.path.abspath(
